@@ -1,0 +1,1067 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>شاشة القفل - الكمارك العراقية</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Cairo', sans-serif;
+      background-color: #002147;
+      overflow: hidden;
+    }
+
+    .lock-screen {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: #002147;
+      color: #ffd700;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      z-index: 9999;
+      text-align: center;
+      padding-top: 160px;
+      box-sizing: border-box;
+    }
+
+    .header-logos {
+      width: 80%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 40px;
+      box-sizing: border-box;
+      position: absolute;
+      top: 0;
+    }
+
+    .header-logos img {
+      width: 3.1cm;
+      height: auto;
+      transition: transform 0.3s ease;
+    }
+
+    .header-logos img:hover {
+      transform: scale(1.1);
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 48px;
+      text-shadow: 2px 2px 5px rgba(255, 215, 0, 0.5);
+    }
+
+    h3, h4 {
+      margin: 0;
+      font-size: 28px;
+      text-shadow: 2px 2px 5px rgba(255, 215, 0, 0.5);
+    }
+
+    .lock-input {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-top: 30px;
+    }
+
+    .lock-input input,
+    .lock-input button {
+      padding: 10px;
+      font-size: 14px;
+      width: 230px;
+      margin-bottom: 10px;
+      border-radius: 6px;
+      border: 1px solid #ffd700;
+      text-align: center;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    .lock-input button {
+      background-color: #ffd700;
+      color: #002147;
+      font-weight: bold;
+      cursor: pointer;
+      border: none;
+      transition: background-color 0.3s ease;
+    }
+
+    .lock-input button:hover {
+      background-color: #ffcc00;
+    }
+
+    .change-password-form {
+      display: none;
+      margin-top: 20px;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .change-password-form input,
+    .change-password-form button {
+      padding: 10px;
+      font-size: 14px;
+      width: 230px;
+      margin-bottom: 10px;
+      border-radius: 6px;
+      border: 1px solid #ffd700;
+      text-align: center;
+    }
+
+    .change-password-form button {
+      background-color: #ffd700;
+      color: #002147;
+      font-weight: bold;
+      cursor: pointer;
+      border: none;
+    }
+
+    .scrolling-container-fixed {
+      position: absolute;
+      bottom: 130px;
+      width: 100%;
+      overflow: hidden;
+      white-space: nowrap;
+      padding: 10px 0;
+      border-top: 2px solid #ffd700;
+      border-bottom: 2px solid #ffd700;
+      background-color: rgba(255, 215, 0, 0.08);
+    }
+
+    .scrolling-title {
+      display: inline-block;
+      white-space: nowrap;
+      font-size: 36px;
+      font-weight: bold;
+      color: #ffd700;
+      animation: scrollTextForward 20s linear infinite;
+    }
+
+    @keyframes scrollTextForward {
+      0% {
+        transform: translateX(-100%);
+      }
+      100% {
+        transform: translateX(100%);
+      }
+    }
+
+    .designer-info {
+      position: absolute;
+      bottom: 10px;
+      width: 100%;
+      text-align: center;
+      font-size: 14px;
+      color: #ffd700;
+    }
+
+    .designer-info a {
+      color: #ffea00;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .designer-info a:hover {
+      color: #ffffff;
+      text-decoration: underline;
+    }
+
+    /* المحتوى الرئيسي */
+    .main-content {
+      display: none;
+      background-color: #f4f4f4;
+      color: #333;
+      overflow-x: auto;
+      overflow-y: auto;
+      height: 100vh;
+    }
+
+    /* نمط التبويبات */
+    .tabs-container {
+      background-color: #002147;
+      border-bottom: 3px solid #ffd700;
+    }
+
+    .tab-buttons {
+      display: flex;
+      justify-content: center;
+      padding: 0;
+      margin: 0;
+      list-style: none;
+    }
+
+    .tab-button {
+      background-color: #003366;
+      color: #ffd700;
+      padding: 15px 30px;
+      border: none;
+      cursor: pointer;
+      font-family: 'Cairo', sans-serif;
+      font-size: 16px;
+      font-weight: bold;
+      margin: 0 2px;
+      border-radius: 8px 8px 0 0;
+      transition: all 0.3s ease;
+    }
+
+    .tab-button.active {
+      background-color: #ffd700;
+      color: #002147;
+    }
+
+    .tab-button:hover {
+      background-color: #ffcc00;
+      color: #002147;
+    }
+
+    .tab-content {
+      display: none;
+      padding: 20px;
+      background-color: #f4f4f4;
+      min-height: calc(100vh - 100px);
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    .header-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 50px;
+      background-color: #002147;
+      color: yellow;
+    }
+
+    .left-header img, .right-header img {
+      width: 3.1cm;
+      height: auto;
+    }
+
+    .program-name {
+      text-align: center;
+      flex-grow: 1;
+      font-size: 28px;
+      font-weight: bold;
+      color: yellow;
+      line-height: 1.4;
+    }
+
+    h1 {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 32px;
+      color: #002147;
+    }
+
+    .search-bar {
+      text-align: center;
+      margin: 20px 0;
+    }
+
+    .search-bar select, .search-bar input, .search-bar button {
+      padding: 14px;
+      font-size: 16px;
+      margin: 8px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      width: 100%;
+      max-width: 400px;
+    }
+
+    .search-bar button {
+      background-color: #002147;
+      color: white;
+      cursor: pointer;
+      font-family: 'Cairo', sans-serif;
+      font-size: 18px;
+    }
+
+    .styled-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px auto;
+      background-color: #fff;
+      border-radius: 8px;
+      border: 1px solid #ddd;
+    }
+
+    .styled-table th, .styled-table td {
+      padding: 14px;
+      text-align: center;
+      border: 1px solid #ddd;
+    }
+
+    .styled-table th {
+      background: linear-gradient(to right, #002147, #001a33);
+      color: white;
+    }
+
+    .buttons button {
+      padding: 14px 22px;
+      margin: 12px;
+      background-color: #002147;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 18px;
+      font-family: 'Cairo', sans-serif;
+      cursor: pointer;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background-color: white;
+      padding: 20px;
+      border-radius: 8px;
+      border: 1px solid #ddd;
+      z-index: 9999;
+      max-height: 80vh;
+      overflow-y: auto;
+      width: 90vw;
+    }
+
+    .main-designer-info {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 16px;
+      padding: 20px;
+      background: linear-gradient(to right, #001a33, #002147);
+      color: #fff;
+      border-top: 4px solid #ffd700;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    .main-designer-info strong {
+      color: #ffd700;
+    }
+
+    .main-designer-info a {
+      color: #ffea00;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .main-designer-info a:hover {
+      text-decoration: underline;
+      color: #fff176;
+    }
+
+    input[type="text"], input[type="number"], input[type="date"], select {
+      width: 100%;
+      padding: 16px;
+      margin: 8px 0;
+      font-size: 16px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      box-sizing: border-box;
+    }
+
+    .styled-table th, .styled-table td {
+      padding: 12px 20px;
+      font-size: 16px;
+    }
+
+    .date-filter {
+      text-align: center;
+      margin: 20px 0;
+      padding: 20px;
+      background-color: #fff;
+      border-radius: 8px;
+      border: 1px solid #ddd;
+    }
+
+    .backup-section {
+      text-align: center;
+      margin: 20px 0;
+      padding: 20px;
+      background-color: #fff;
+      border-radius: 8px;
+      border: 1px solid #ddd;
+    }
+
+    @media screen and (max-width: 768px) {
+      .header-container {
+        flex-direction: column;
+        text-align: center;
+        padding: 10px;
+      }
+
+      .program-name {
+        font-size: 24px;
+        margin-bottom: 15px;
+      }
+
+      .tab-buttons {
+        flex-wrap: wrap;
+      }
+
+      .tab-button {
+        padding: 10px 15px;
+        font-size: 14px;
+      }
+
+      .search-bar input,
+      .search-bar select,
+      .search-bar button {
+        width: 90%;
+      }
+
+      .styled-table th, .styled-table td {
+        font-size: 14px;
+        padding: 12px;
+      }
+
+      .modal {
+        width: 95vw;
+      }
+
+      .buttons button {
+        width: 100%;
+        padding: 14px;
+      }
+    }
+
+    @media screen and (min-width: 1200px) {
+      .search-bar input,
+      .search-bar select,
+      .search-bar button {
+        width: 400px;
+      }
+
+      .modal {
+        width: 60vw;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- شاشة القفل -->
+  <div class="lock-screen" id="lockScreen">
+    <div class="header-logos">
+      <img src="https://www2.0zz0.com/2025/05/19/22/510831948.png" alt="شعار يمين">
+      <img src="https://www2.0zz0.com/2025/05/19/22/823371779.png" alt="شعار يسار">
+    </div>
+
+    <h2>جمهورية العراق</h2>
+    <h2>وزارة المالية</h2>
+    <h3>الهيئة العامة للكمارك</h3>
+    <h4>مركز كمرك طريبيل 642</h4>
+
+    <div class="lock-input">
+      <input type="password" id="passwordInput" placeholder="أدخل الرمز السري">
+      <button onclick="checkPassword()">دخول</button>
+      <button onclick="toggleChangePassword()">تغيير الرمز السري</button>
+    </div>
+
+    <div class="change-password-form" id="changePasswordForm">
+      <input type="password" id="oldPassword" placeholder="الرمز السري الحالي">
+      <input type="password" id="newPassword" placeholder="الرمز السري الجديد">
+      <input type="password" id="confirmPassword" placeholder="تأكيد الرمز الجديد">
+      <button onclick="changePassword()">تأكيد التغيير</button>
+    </div>
+
+    <div class="scrolling-container-fixed">
+      <div class="scrolling-title">
+        أهلاً بك في نظام شعبة المنفست الإلكتروني – مركز كمرك طريبيل 642 – مدعوم بالذكاء الاصطناعي لتسهيل الإجراءات الجمركية والغاء التعامل الورقي.
+      </div>
+    </div>
+
+    <div class="designer-info">
+      تم تصميم وبرمجة البرنامج بواسطة: <strong>احمد عبد القادر مشحن العبيدي</strong><br>
+      Email: <a href="mailto:alobaidymo@gmail.com">alobaidymo@gmail.com</a> | 
+      Whatsapp: <a href="tel:+9647768525871">+9647768525871</a><br>
+      🔹 هذا البرنامج مدعوم بتقنيات الذكاء الاصطناعي 🔹
+    </div>
+  </div>
+
+  <!-- المحتوى الرئيسي مع التبويبات -->
+  <div class="main-content" id="mainContent">
+    <div class="header-container">
+      <div class="right-header">
+        <img src="https://www2.0zz0.com/2025/05/19/22/510831948.png" alt="شعار يمين">
+      </div>
+      <div class="program-name">
+        الكمارك العراقية - شعبة المنفست الإلكتروني<br>
+        <span style="font-size: 18px; font-weight: normal;">Iraqi Customs - E-Manifest Division</span><br>
+        <span style="font-size: 18px; font-weight: normal; display: block; margin-top: 10px;">مركز كمرك طريبيل الحدودي 642</span>
+      </div>
+      <div class="left-header">
+        <img src="https://www2.0zz0.com/2025/05/19/22/823371779.png" alt="شعار يسار">
+      </div>
+    </div>
+
+    <!-- التبويبات -->
+    <div class="tabs-container">
+      <div class="tab-buttons">
+        <button class="tab-button active" onclick="showTab('certificates')">📋 إدارة الشهادات</button>
+        <button class="tab-button" onclick="showTab('search')">🔍 البحث والاستعلام</button>
+        <button class="tab-button" onclick="showTab('reports')">📊 التقارير والطباعة</button>
+        <button class="tab-button" onclick="showTab('backup')">💾 النسخ الاحتياطي</button>
+      </div>
+    </div>
+
+    <!-- تبويب إدارة الشهادات -->
+    <div id="certificates" class="tab-content active">
+      <h1>إدارة الشهادات</h1>
+      
+      <form id="dataForm">
+        <table class="styled-table">
+          <thead>
+            <tr>
+              <th>اسم الشركة</th>
+              <th>التسلسل الحدودي</th>
+              <th>رقم الشهادة</th>
+              <th>تاريخ الشهادة</th>
+              <th>الكمية الكلية</th>
+              <th>الوحدة</th>
+              <th>الكمية المستقطعة</th>
+              <th>نوع البضاعة</th>
+              <th>المتبقية</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><input type="text" id="company"></td>
+              <td><input type="text" id="borderSerial"></td>
+              <td><input type="text" id="certificateNumber"></td>
+              <td><input type="date" id="certificateDate"></td>
+              <td><input type="number" id="totalQuantity" oninput="updateRemaining()"></td>
+              <td>
+                <select id="unit">
+                  <option value="طن">طن</option>
+                  <option value="عدد">عدد</option>
+                </select>
+              </td>
+              <td><input type="number" id="deductedQuantity" oninput="updateRemaining()"></td>
+              <td><input type="text" id="itemType"></td>
+              <td><input type="number" id="remainingQuantity" readonly></td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="buttons">
+          <button type="button" onclick="saveCertificate()">💾 حفظ الشهادة</button>
+          <button type="button" onclick="openModal()">📂 عرض الشهادات</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- تبويب البحث -->
+    <div id="search" class="tab-content">
+      <h1>البحث والاستعلام</h1>
+      
+      <div class="search-bar">
+        <label for="searchOption">ابحث باستخدام:</label>
+        <select id="searchOption">
+          <option value="certificateNumber">رقم الشهادة</option>
+          <option value="borderSerial">التسلسل الحدودي</option>
+          <option value="company">اسم الشركة</option>
+          <option value="itemType">نوع البضاعة</option>
+        </select>
+        <input type="text" id="searchInput" placeholder="أدخل النص للبحث">
+        <button onclick="searchCertificates()">🔍 بحث</button>
+      </div>
+
+      <div class="date-filter">
+        <h3>🗓️ تصفية حسب التاريخ</h3>
+        <label>من تاريخ:</label>
+        <input type="date" id="dateFrom">
+        <label>إلى تاريخ:</label>
+        <input type="date" id="dateTo">
+        <button onclick="filterByDate()">🔍 تصفية بالتاريخ</button>
+        <button onclick="clearDateFilter()">🗑️ إلغاء التصفية</button>
+      </div>
+    </div>
+
+    <!-- تبويب التقارير -->
+    <div id="reports" class="tab-content">
+      <h1>التقارير والطباعة</h1>
+      
+      <div class="buttons">
+        <button onclick="printFormattedReport()">🖨️ طباعة تقرير مفصل</button>
+        <button onclick="exportToExcel()">📤 تصدير إلى Excel</button>
+        <button onclick="generateSummaryReport()">📈 تقرير ملخص</button>
+      </div>
+
+      <div id="summaryStats" style="margin: 20px 0; padding: 20px; background-color: #fff; border-radius: 8px; border: 1px solid #ddd;">
+        <h3>📊 إحصائيات سريعة</h3>
+        <div id="statsContent"></div>
+      </div>
+    </div>
+
+    <!-- تبويب النسخ الاحتياطي -->
+    <div id="backup" class="tab-content">
+      <h1>النسخ الاحتياطي</h1>
+      
+      <div class="backup-section">
+        <h3>💾 إنشاء نسخة احتياطية</h3>
+        <p>احفظ جميع بياناتك في ملف JSON آمن</p>
+        <button onclick="createBackup()">📤 تصدير النسخة الاحتياطية</button>
+      </div>
+
+      <div class="backup-section">
+        <h3>📥 استعادة النسخة الاحتياطية</h3>
+        <p>استعد بياناتك من ملف النسخة الاحتياطية</p>
+        <input type="file" id="backupFile" accept=".json">
+        <button onclick="restoreBackup()">📥 استعادة البيانات</button>
+      </div>
+
+      <div class="backup-section">
+        <h3>🗑️ إدارة البيانات</h3>
+        <p style="color: red;">⚠️ خطر: سيتم حذف جميع البيانات نهائياً</p>
+        <button onclick="clearAllData()" style="background-color: #dc3545;">🗑️ حذف جميع البيانات</button>
+      </div>
+    </div>
+
+    <div class="main-designer-info">
+      <p>تم تصميم وبرمجة البرنامج بواسطة: <strong>احمد عبد القادر مشحن العبيدي</strong></p>
+      <p>Email: <a href="mailto:alobaidymo@gmail.com">alobaidymo@gmail.com</a></p>
+      <p>Whatsapp: <a href="tel:+9647768525871">+9647768525871</a></p>
+    </div>
+  </div>
+
+  <!-- النوافذ المنبثقة -->
+  <div id="searchResultsModal" class="modal">
+    <h3>📋 نتائج البحث</h3>
+    <table class="styled-table">
+      <thead>
+        <tr>
+          <th>اسم الشركة</th>
+          <th>رقم الشهادة</th>
+          <th>التسلسل الحدودي</th>
+          <th>التاريخ</th>
+          <th>نوع البضاعة</th>
+          <th>الكمية الكلية</th>
+          <th>المستقطعة</th>
+          <th>المتبقية</th>
+          <th>الوحدة</th>
+          <th>تاريخ ووقت الحفظ</th>
+        </tr>
+      </thead>
+      <tbody id="searchResultsList"></tbody>
+    </table>
+    <button onclick="closeSearchResultsModal()">❌ إغلاق</button>
+  </div>
+
+  <div id="certificatesModal" class="modal">
+    <h3>📋 الشهادات المحفوظة</h3>
+    <table class="styled-table">
+      <thead>
+        <tr>
+          <th>اسم الشركة</th>
+          <th>رقم الشهادة</th>
+          <th>التسلسل الحدودي</th>
+          <th>التاريخ</th>
+          <th>نوع البضاعة</th>
+          <th>الكمية الكلية</th>
+          <th>المستقطعة</th>
+          <th>المتبقية</th>
+          <th>الوحدة</th>
+          <th>تاريخ ووقت الحفظ</th>
+        </tr>
+      </thead>
+      <tbody id="certificatesList"></tbody>
+    </table>
+    <button onclick="printCertificates()">🖨️ طباعة</button>
+    <button onclick="closeModal()">❌ إغلاق</button>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.17.0/xlsx.full.min.js"></script>
+  <script>
+    // إدارة شاشة القفل
+    if (!localStorage.getItem('lockCode')) {
+      localStorage.setItem('lockCode', '1234');
+    }
+
+    function checkPassword() {
+      const input = document.getElementById("passwordInput").value;
+      const savedCode = localStorage.getItem('lockCode');
+      if (input === savedCode) {
+        document.getElementById("lockScreen").style.display = "none";
+        document.getElementById("mainContent").style.display = "block";
+        document.body.style.overflow = "auto";
+        updateStats();
+      } else {
+        alert("❌ الرمز السري غير صحيح!");
+      }
+    }
+
+    function toggleChangePassword() {
+      const form = document.getElementById('changePasswordForm');
+      form.style.display = form.style.display === 'none' ? 'flex' : 'none';
+    }
+
+    function changePassword() {
+      const oldPassword = document.getElementById('oldPassword').value;
+      const newPassword = document.getElementById('newPassword').value;
+      const confirmPassword = document.getElementById('confirmPassword').value;
+      const savedCode = localStorage.getItem('lockCode');
+
+      if (oldPassword !== savedCode) {
+        alert("❌ الرمز السري القديم غير صحيح!");
+      } else if (newPassword !== confirmPassword) {
+        alert("❌ الرمزان الجديدان لا يتطابقان!");
+      } else {
+        localStorage.setItem('lockCode', newPassword);
+        alert("✅ تم تغيير الرمز السري بنجاح!");
+        document.getElementById('changePasswordForm').style.display = 'none';
+      }
+    }
+
+    // إدارة التبويبات
+    function showTab(tabName) {
+      const tabs = document.querySelectorAll('.tab-content');
+      const buttons = document.querySelectorAll('.tab-button');
+      
+      tabs.forEach(tab => tab.classList.remove('active'));
+      buttons.forEach(button => button.classList.remove('active'));
+      
+      document.getElementById(tabName).classList.add('active');
+      event.target.classList.add('active');
+    }
+
+    // وظائف الشهادات
+    function updateRemaining() {
+      const total = parseFloat(document.getElementById('totalQuantity').value) || 0;
+      const deducted = parseFloat(document.getElementById('deductedQuantity').value) || 0;
+      document.getElementById('remainingQuantity').value = total - deducted;
+
+      if (deducted >= total && total > 0) {
+        alert("⚠️ الكمية الخاصة بهذه الشهادة قد نفذت!");
+      }
+    }
+
+    function saveCertificate() {
+      const cert = {
+        company: document.getElementById('company').value.trim(),
+        borderSerial: document.getElementById('borderSerial').value.trim(),
+        certificateNumber: document.getElementById('certificateNumber').value.trim(),
+        certificateDate: document.getElementById('certificateDate').value,
+        totalQuantity: document.getElementById('totalQuantity').value,
+        deductedQuantity: document.getElementById('deductedQuantity').value,
+        remainingQuantity: document.getElementById('remainingQuantity').value,
+        unit: document.getElementById('unit').value,
+        itemType: document.getElementById('itemType').value.trim(),
+        savedAt: new Date().toLocaleString()
+      };
+
+      if (!cert.company || !cert.certificateNumber || !cert.totalQuantity) {
+        alert("⚠️ يرجى إدخال كافة الحقول المطلوبة.");
+        return;
+      }
+
+      const certificates = JSON.parse(localStorage.getItem('certificates') || '[]');
+      certificates.push(cert);
+      localStorage.setItem('certificates', JSON.stringify(certificates));
+      alert("✅ تم حفظ الشهادة.");
+      renderCertificates();
+      updateStats();
+      document.getElementById('dataForm').reset();
+    }
+
+    function renderCertificates() {
+      const list = document.getElementById('certificatesList');
+      list.innerHTML = '';
+      const certs = JSON.parse(localStorage.getItem('certificates') || '[]');
+      certs.forEach(cert => {
+        const row = document.createElement('tr');
+        row.innerHTML = `
+          <td>${cert.company}</td>
+          <td>${cert.certificateNumber}</td>
+          <td>${cert.borderSerial}</td>
+          <td>${cert.certificateDate}</td>
+          <td>${cert.itemType}</td>
+          <td>${cert.totalQuantity}</td>
+          <td>${cert.deductedQuantity}</td>
+          <td>${cert.remainingQuantity}</td>
+          <td>${cert.unit}</td>
+          <td>${cert.savedAt}</td>
+        `;
+        list.appendChild(row);
+      });
+    }
+
+    function openModal() {
+      document.getElementById('certificatesModal').style.display = 'block';
+      renderCertificates();
+    }
+
+    function closeModal() {
+      document.getElementById('certificatesModal').style.display = 'none';
+    }
+
+    // وظائف البحث
+    function searchCertificates() {
+      const searchOption = document.getElementById('searchOption').value;
+      const searchTerm = document.getElementById('searchInput').value.trim().toLowerCase();
+      
+      if (!searchTerm) {
+        alert("⚠️ يرجى إدخال نص للبحث");
+        return;
+      }
+
+      const certificates = JSON.parse(localStorage.getItem('certificates') || '[]');
+      const results = certificates.filter(cert => 
+        cert[searchOption].toString().toLowerCase().includes(searchTerm)
+      );
+      
+      displaySearchResults(results);
+    }
+
+    function filterByDate() {
+      const dateFrom = document.getElementById('dateFrom').value;
+      const dateTo = document.getElementById('dateTo').value;
+      
+      if (!dateFrom || !dateTo) {
+        alert("⚠️ يرجى إدخال التاريخين");
+        return;
+      }
+
+      const certificates = JSON.parse(localStorage.getItem('certificates') || '[]');
+      const results = certificates.filter(cert => {
+        const certDate = new Date(cert.certificateDate);
+        const fromDate = new Date(dateFrom);
+        const toDate = new Date(dateTo);
+        return certDate >= fromDate && certDate <= toDate;
+      });
+      
+      displaySearchResults(results);
+    }
+
+    function clearDateFilter() {
+      document.getElementById('dateFrom').value = '';
+      document.getElementById('dateTo').value = '';
+    }
+
+    function displaySearchResults(results) {
+      const resultsList = document.getElementById('searchResultsList');
+      resultsList.innerHTML = '';
+      
+      if (results.length === 0) {
+        resultsList.innerHTML = '<tr><td colspan="10">لا توجد نتائج</td></tr>';
+      } else {
+        results.forEach(cert => {
+          const row = document.createElement('tr');
+          row.innerHTML = `
+            <td>${cert.company}</td>
+            <td>${cert.certificateNumber}</td>
+            <td>${cert.borderSerial}</td>
+            <td>${cert.certificateDate}</td>
+            <td>${cert.itemType}</td>
+            <td>${cert.totalQuantity}</td>
+            <td>${cert.deductedQuantity}</td>
+            <td>${cert.remainingQuantity}</td>
+            <td>${cert.unit}</td>
+            <td>${cert.savedAt}</td>
+          `;
+          resultsList.appendChild(row);
+        });
+      }
+      document.getElementById('searchResultsModal').style.display = 'block';
+    }
+
+    function closeSearchResultsModal() {
+      document.getElementById('searchResultsModal').style.display = 'none';
+    }
+
+    // وظائف التقارير
+    function updateStats() {
+      const certificates = JSON.parse(localStorage.getItem('certificates') || '[]');
+      const totalCerts = certificates.length;
+      const totalQuantity = certificates.reduce((sum, cert) => sum + parseFloat(cert.totalQuantity || 0), 0);
+      const totalDeducted = certificates.reduce((sum, cert) => sum + parseFloat(cert.deductedQuantity || 0), 0);
+      const totalRemaining = certificates.reduce((sum, cert) => sum + parseFloat(cert.remainingQuantity || 0), 0);
+
+      document.getElementById('statsContent').innerHTML = `
+        <p><strong>إجمالي الشهادات:</strong> ${totalCerts}</p>
+        <p><strong>إجمالي الكمية:</strong> ${totalQuantity.toFixed(2)}</p>
+        <p><strong>إجمالي المستقطع:</strong> ${totalDeducted.toFixed(2)}</p>
+        <p><strong>إجمالي المتبقي:</strong> ${totalRemaining.toFixed(2)}</p>
+      `;
+    }
+
+    function generateSummaryReport() {
+      updateStats();
+      showTab('reports');
+      alert("✅ تم تحديث التقرير الملخص");
+    }
+
+    function printFormattedReport() {
+      const certificates = JSON.parse(localStorage.getItem('certificates') || '[]');
+      const printWindow = window.open('', '', 'height=700,width=900');
+      
+      printWindow.document.write(`
+        <html>
+        <head>
+          <title>تقرير شهادات الكمارك العراقية</title>
+          <style>
+            body { font-family: Arial, sans-serif; direction: rtl; }
+            .header { text-align: center; margin-bottom: 30px; }
+            .logo { width: 100px; height: auto; }
+            table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+            th, td { border: 1px solid #000; padding: 10px; text-align: center; }
+            th { background-color: #002147; color: white; }
+            .footer { margin-top: 30px; text-align: center; font-size: 12px; }
+          </style>
+        </head>
+        <body>
+          <div class="header">
+            <h1>جمهورية العراق</h1>
+            <h2>وزارة المالية - الهيئة العامة للكمارك</h2>
+            <h3>مركز كمرك طريبيل الحدودي 642</h3>
+            <h3>تقرير شهادات شعبة المنفست الإلكتروني</h3>
+            <p>تاريخ الطباعة: ${new Date().toLocaleString()}</p>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>ت</th>
+                <th>اسم الشركة</th>
+                <th>رقم الشهادة</th>
+                <th>التسلسل الحدودي</th>
+                <th>التاريخ</th>
+                <th>نوع البضاعة</th>
+                <th>الكمية الكلية</th>
+                <th>المستقطعة</th>
+                <th>المتبقية</th>
+                <th>الوحدة</th>
+              </tr>
+            </thead>
+            <tbody>
+      `);
+      
+      certificates.forEach((cert, index) => {
+        printWindow.document.write(`
+          <tr>
+            <td>${index + 1}</td>
+            <td>${cert.company}</td>
+            <td>${cert.certificateNumber}</td>
+            <td>${cert.borderSerial}</td>
+            <td>${cert.certificateDate}</td>
+            <td>${cert.itemType}</td>
+            <td>${cert.totalQuantity}</td>
+            <td>${cert.deductedQuantity}</td>
+            <td>${cert.remainingQuantity}</td>
+            <td>${cert.unit}</td>
+          </tr>
+        `);
+      });
+      
+      printWindow.document.write(`
+            </tbody>
+          </table>
+          <div class="footer">
+            <p>تم إنشاء هذا التقرير بواسطة نظام شعبة المنفست الإلكتروني</p>
+            <p>مبرمج النظام: احمد عبد القادر مشحن العبيدي</p>
+          </div>
+        </body>
+        </html>
+      `);
+      
+      printWindow.document.close();
+      printWindow.print();
+    }
+
+    function exportToExcel() {
+      const certificates = JSON.parse(localStorage.getItem('certificates') || '[]');
+      if (certificates.length === 0) {
+        alert("⚠️ لا توجد شهادات للتصدير");
+        return;
+      }
+      
+      const wb = XLSX.utils.book_new();
+      const ws = XLSX.utils.json_to_sheet(certificates);
+      XLSX.utils.book_append_sheet(wb, ws, "الشهادات");
+      XLSX.writeFile(wb, `شهادات_الكمارك_${new Date().toISOString().split('T')[0]}.xlsx`);
+    }
+
+    function printCertificates() {
+      printFormattedReport();
+    }
+
+    // وظائف النسخ الاحتياطي
+    function createBackup() {
+      const certificates = JSON.parse(localStorage.getItem('certificates') || '[]');
+      const backup = {
+        version: "1.0",
+        created: new Date().toISOString(),
+        certificates: certificates
+      };
+      
+      const dataStr = JSON.stringify(backup, null, 2);
+      const dataBlob = new Blob([dataStr], {type: 'application/json'});
+      const url = URL.createObjectURL(dataBlob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `نسخة_احتياطية_${new Date().toISOString().split('T')[0]}.json`;
+      link.click();
+      URL.revokeObjectURL(url);
+      
+      alert("✅ تم إنشاء النسخة الاحتياطية بنجاح");
+    }
+
+    function restoreBackup() {
+      const fileInput = document.getElementById('backupFile');
+      const file = fileInput.files[0];
+      
+      if (!file) {
+        alert("⚠️ يرجى اختيار ملف النسخة الاحتياطية");
+        return;
+      }
+      
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const backup = JSON.parse(e.target.result);
+          if (backup.certificates && Array.isArray(backup.certificates)) {
+            const confirmRestore = confirm("⚠️ سيتم استبدال جميع البيانات الحالية. هل تريد المتابعة؟");
+            if (confirmRestore) {
+              localStorage.setItem('certificates', JSON.stringify(backup.certificates));
+              alert("✅ تم استعادة النسخة الاحتياطية بنجاح");
+              updateStats();
+              renderCertificates();
+            }
+          } else {
+            alert("❌ ملف النسخة الاحتياطية غير صالح");
+          }
+        } catch (error) {
+          alert("❌ خطأ في قراءة ملف النسخة الاحتياطية");
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function clearAllData() {
+      const confirmDelete = confirm("⚠️ تحذير: سيتم حذف جميع البيانات نهائياً. هل أنت متأكد؟");
+      if (confirmDelete) {
+        const doubleConfirm = confirm("❌ تأكيد أخير: هذا الإجراء لا يمكن التراجع عنه!");
+        if (doubleConfirm) {
+          localStorage.removeItem('certificates');
+          alert("✅ تم حذف جميع البيانات");
+          updateStats();
+          renderCertificates();
+        }
+      }
+    }
+
+    // تشغيل عند تحميل الصفحة
+    window.onload = function() {
+      renderCertificates();
+      updateStats();
+    };
+  </script>
+
+</body>
+</html>
